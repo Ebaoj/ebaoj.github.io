@@ -361,6 +361,9 @@ footer .wrap{padding-block:24px;flex-wrap:wrap;row-gap:20px;font-size:14px}foote
 .portrait{margin:0 5px 5px 0}.portrait img,.portrait:after{border-radius:13px}.portrait:after{inset:5px -5px -5px 5px}
 }
 .sr-lab{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.scenes video{display:block;width:100%;height:100%;object-fit:cover;background:#242734}
+.media-control svg{display:block;width:19px;height:19px;fill:currentColor}
+@media(max-width:365px){.shelf .caption{font-size:14px}.shelf button{width:36px;height:36px}}
 
 </style>
 </head>
@@ -444,11 +447,19 @@ footer .wrap{padding-block:24px;flex-wrap:wrap;row-gap:20px;font-size:14px}foote
 <div class="labgrid">
 <div class="folio">
  <div class="scenes" role="group" aria-label="Maresia">
- <img src="iracema.webp" width="1180" height="664" alt="" >
+ <video width="640" height="360" poster="passeio.webp" preload="none" playsinline muted loop src="maresia.mp4" aria-describedby="gameplay-note"></video>
+ <img src="iracema.webp" width="1180" height="664" alt="" hidden>
  <img src="centro.webp" width="1180" height="664" alt="" hidden>
  <img src="urubu.webp" width="1180" height="664" alt="" hidden>
  <div class="shelf">
-  <div class="titles" aria-live="polite" aria-atomic="true"><div class="caption" ><small><span lang="pt-BR">Arte conceitual</span><span lang="en">Concept art</span> · 01 / 03</small><span lang="pt-BR">Praia de Iracema</span><span lang="en">Iracema Beach</span></div><div class="caption" hidden><small><span lang="pt-BR">Arte conceitual</span><span lang="en">Concept art</span> · 02 / 03</small><span lang="pt-BR">Centro de Fortaleza</span><span lang="en">Downtown Fortaleza</span></div><div class="caption" hidden><small><span lang="pt-BR">Arte conceitual</span><span lang="en">Concept art</span> · 03 / 03</small><span lang="pt-BR">Campo do Urubu</span><span lang="en">Campo do Urubu</span></div></div>
+  <div class="titles" aria-live="polite" aria-atomic="true">
+   <div class="caption"><small><span lang="pt-BR">Cena do jogo</span><span lang="en">Gameplay</span> · 01 / 04</small><span lang="pt-BR">Fortaleza, 1932</span><span lang="en">Fortaleza, 1932</span><span class="sr-lab" id="gameplay-note"><span lang="pt-BR">O personagem caminha pelo Passeio Público, corre na praia e chega à praça.</span><span lang="en">The character walks through Passeio Público, runs along the beach and reaches a square.</span></span></div>
+   <div class="caption" hidden><small><span lang="pt-BR">Arte conceitual</span><span lang="en">Concept art</span> · 02 / 04</small><span lang="pt-BR">Praia de Iracema</span><span lang="en">Iracema Beach</span></div><div class="caption" hidden><small><span lang="pt-BR">Arte conceitual</span><span lang="en">Concept art</span> · 03 / 04</small><span lang="pt-BR">Centro de Fortaleza</span><span lang="en">Downtown Fortaleza</span></div><div class="caption" hidden><small><span lang="pt-BR">Arte conceitual</span><span lang="en">Concept art</span> · 04 / 04</small><span lang="pt-BR">Campo do Urubu</span><span lang="en">Campo do Urubu</span></div>
+  </div>
+  <button class="media-control" type="button">
+   <span class="start-film"><span class="sr-lab"><span lang="pt-BR">Reproduzir vídeo</span><span lang="en">Play video</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></span>
+   <span class="stop-film" hidden><span class="sr-lab"><span lang="pt-BR">Pausar vídeo</span><span lang="en">Pause video</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></span>
+  </button>
   <button type="button"><span class="sr-lab"><span lang="pt-BR">Cena anterior</span><span lang="en">Previous scene</span></span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
   <button type="button"><span class="sr-lab"><span lang="pt-BR">Próxima cena</span><span lang="en">Next scene</span></span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button>
  </div>
@@ -696,14 +707,45 @@ footer .wrap{padding-block:24px;flex-wrap:wrap;row-gap:20px;font-size:14px}foote
  const scenes=document.querySelector('.scenes');
  const syncDecimals=()=>document.querySelectorAll(".decimal").forEach(el=>el.textContent=root.lang==="en"?".":",");
  languages.forEach(btn=>btn.addEventListener("click",syncDecimals));
- const slides=Array.from(scenes.querySelectorAll('img'));
+ const slides=Array.from(scenes.querySelectorAll('video,img'));
  const captions=Array.from(scenes.querySelectorAll('.caption'));
  let scene=0, touch;
+ const video=scenes.querySelector('video');
+ const mediaButton=scenes.querySelector('.media-control');
+ const updateButton=()=>{
+  mediaButton.querySelector('.start-film').hidden=!video.paused;
+  mediaButton.querySelector('.stop-film').hidden=video.paused;
+ };
+ video.muted=true;
+ let inView=false, manual;
+ const syncPlayback=()=>{
+  mediaButton.hidden=scene!==0;
+  const automatic=!reduced.matches && !navigator.connection?.saveData;
+  if(!scene && !document.hidden && inView && (manual??automatic)){
+   if(video.paused)video.play().catch(updateButton);
+  }else video.pause();
+ };
+ mediaButton.onclick=()=>{manual=video.paused;syncPlayback()};
+ video.addEventListener('play',updateButton);
+ video.addEventListener('pause',updateButton);
+ video.addEventListener('error',()=>{
+  mediaButton.hidden=true;
+  if(scene===0)turnPage(1);
+ });
+ new IntersectionObserver(([entry])=>{
+   inView=entry.intersectionRatio>=.35;
+   syncPlayback();
+ },{threshold:[0,.35]}).observe(scenes);
+ document.addEventListener('visibilitychange',syncPlayback);
+ reduced.addEventListener('change',()=>{manual=undefined;syncPlayback()});
  function turnPage(step){
   scene=(scene+step+slides.length)%slides.length;
+  if(scene===0&&video.error)scene=step>0?1:slides.length-1;
+  if(scene&&document.activeElement===mediaButton)scenes.querySelector("button:last-child").focus({preventScroll:true});
   slides.forEach((img,i)=>{img.hidden=captions[i].hidden=i!==scene});
+  syncPlayback();
  }
- scenes.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>turnPage(i?1:-1));
+ scenes.querySelectorAll('button:not(.media-control)').forEach((btn,i)=>btn.onclick=()=>turnPage(i?1:-1));
  scenes.onkeydown=e=>{
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
    e.preventDefault();
