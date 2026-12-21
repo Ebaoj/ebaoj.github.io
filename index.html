@@ -293,8 +293,7 @@ footer .wrap{padding-block:24px;flex-wrap:wrap;row-gap:20px;font-size:14px}foote
 @media(max-width:1060px) and (min-width:801px),(max-width:480px){.to-list>span:not(:first-child){font-size:0}.to-list{width:41px;padding-left:5px}.to-list span:first-child{font-size:32px}.qp small{display:none}.thread .request-box{font-size:15px;margin-inline:8px}.bridge-demo{padding:16px}.chatbar>div{margin-left:1em}.directory .prow{padding-inline:10px;gap:8px}.directory h2{font-size:30px}}
 .labgrid{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:clamp(30px,3.4vw,54px)}
 .folio{display:flex;flex-direction:column;gap:21px}
-.scenes{isolation:isolate;position:relative;overflow:hidden;border-radius:18px;aspect-ratio:16/9;background:#294664;color:white;touch-action:pan-y pinch-zoom}
-.scenes img{width:100%;height:100%;display:block;object-fit:cover}
+.scenes{isolation:isolate;position:relative;overflow:hidden;border-radius:18px;aspect-ratio:16/9;background:#294664;color:white}
 .scenes::after{content:"";position:absolute;inset:48% 0 0;pointer-events:none;background:linear-gradient(transparent,#0b101940 45%,#070910c9)}
 .shelf{position:absolute;inset:auto 0 0;padding:0 20px 18px;display:flex;align-items:center;gap:9px;z-index:1}
 .shelf .titles{margin-right:auto}.shelf .caption{font-weight:600;font-size:17px;line-height:1.28;text-shadow:0 1px 6px #0008}
@@ -334,7 +333,7 @@ footer .wrap{padding-block:24px;flex-wrap:wrap;row-gap:20px;font-size:14px}foote
 .folio{gap:16px}.folio .cardhead{margin-bottom:8px}.labgrid p{font-size:16px}
 }
 @media(max-width:550px){
-.labtitle{margin-bottom:21px}.folio{gap:15px}.scenes{border-radius:14px;aspect-ratio:1.52}
+.labtitle{margin-bottom:21px}.folio{gap:15px}.scenes{border-radius:14px}
 .shelf{padding:0 13px 13px;gap:7px}.shelf button{width:40px;height:40px}.shelf .caption{font-size:15px}.caption small{font-size:11px}
 .sample,.sample:first-child,.sample:last-child{gap:14px;grid-template-columns:29% 1fr}
 .sample h3{font-size:20px;margin-bottom:5px}.sample h3 svg{font-size:15px}
@@ -457,20 +456,14 @@ footer .wrap{padding-block:24px;flex-wrap:wrap;row-gap:20px;font-size:14px}foote
 <div class="folio">
  <div class="scenes" role="group" aria-label="Maresia">
  <video width="640" height="360" poster="fortaleza.webp" preload="none" playsinline muted loop src="maresia-49edb41.mp4" aria-describedby="gameplay-note"></video>
- <img src="iracema.webp" width="1180" height="664" alt="" hidden>
- <img src="centro.webp" width="1180" height="664" alt="" hidden>
- <img src="urubu.webp" width="1180" height="664" alt="" hidden>
  <div class="shelf">
-  <div class="titles" aria-live="polite" aria-atomic="true">
-   <div class="caption"><small><span lang="pt-BR">Cena do jogo</span><span lang="en">Gameplay</span> · 01 / 04</small><span lang="pt-BR">Fortaleza, 1932</span><span lang="en">Fortaleza, 1932</span><span class="sr-lab" id="gameplay-note"><span lang="pt-BR">O personagem atravessa a Praça do Ferreira e caminha pela Praia de Iracema.</span><span lang="en">The character walks across Ferreira Square and along Iracema Beach.</span></span></div>
-   <div class="caption" hidden><small><span lang="pt-BR">Arte conceitual</span><span lang="en">Concept art</span> · 02 / 04</small><span lang="pt-BR">Praia de Iracema</span><span lang="en">Iracema Beach</span></div><div class="caption" hidden><small><span lang="pt-BR">Arte conceitual</span><span lang="en">Concept art</span> · 03 / 04</small><span lang="pt-BR">Centro de Fortaleza</span><span lang="en">Downtown Fortaleza</span></div><div class="caption" hidden><small><span lang="pt-BR">Arte conceitual</span><span lang="en">Concept art</span> · 04 / 04</small><span lang="pt-BR">Campo do Urubu</span><span lang="en">Campo do Urubu</span></div>
+  <div class="titles">
+   <div class="caption"><small><span lang="pt-BR">Cena do jogo</span><span lang="en">Gameplay</span></small><span lang="pt-BR">Fortaleza, 1932</span><span lang="en">Fortaleza, 1932</span><span class="sr-lab" id="gameplay-note"><span lang="pt-BR">O personagem atravessa a Praça do Ferreira e caminha pela Praia de Iracema.</span><span lang="en">The character walks across Ferreira Square and along Iracema Beach.</span></span></div>
   </div>
   <button class="media-control" type="button">
    <span class="start-film"><span class="sr-lab"><span lang="pt-BR">Reproduzir vídeo</span><span lang="en">Play video</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></span>
    <span class="stop-film" hidden><span class="sr-lab"><span lang="pt-BR">Pausar vídeo</span><span lang="en">Pause video</span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></span>
   </button>
-  <button type="button"><span class="sr-lab"><span lang="pt-BR">Cena anterior</span><span lang="en">Previous scene</span></span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
-  <button type="button"><span class="sr-lab"><span lang="pt-BR">Próxima cena</span><span lang="en">Next scene</span></span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button>
  </div>
  </div>
  <a href="https://github.com/Ebaoj/maresia" target="_blank" rel="noopener noreferrer">
@@ -722,9 +715,6 @@ footer .wrap{padding-block:24px;flex-wrap:wrap;row-gap:20px;font-size:14px}foote
  const scenes=document.querySelector('.scenes');
  const syncDecimals=()=>document.querySelectorAll(".decimal").forEach(el=>el.textContent=root.lang==="en"?".":",");
  languages.forEach(btn=>btn.addEventListener("click",syncDecimals));
- const slides=Array.from(scenes.querySelectorAll('video,img'));
- const captions=Array.from(scenes.querySelectorAll('.caption'));
- let scene=0, touch;
  const video=scenes.querySelector('video');
  const mediaButton=scenes.querySelector('.media-control');
  const updateButton=()=>{
@@ -734,9 +724,8 @@ footer .wrap{padding-block:24px;flex-wrap:wrap;row-gap:20px;font-size:14px}foote
  video.muted=true;
  let inView=false, manual;
  const syncPlayback=()=>{
-  mediaButton.hidden=scene!==0;
   const automatic=!reduced.matches && !navigator.connection?.saveData;
-  if(!scene && !document.hidden && inView && (manual??automatic)){
+  if(!document.hidden && inView && (manual??automatic)){
    if(video.paused)video.play().catch(updateButton);
   }else video.pause();
  };
@@ -745,7 +734,6 @@ footer .wrap{padding-block:24px;flex-wrap:wrap;row-gap:20px;font-size:14px}foote
  video.addEventListener('pause',updateButton);
  video.addEventListener('error',()=>{
   mediaButton.hidden=true;
-  if(scene===0)turnPage(1);
  });
  new IntersectionObserver(([entry])=>{
    inView=entry.intersectionRatio>=.35;
@@ -753,30 +741,6 @@ footer .wrap{padding-block:24px;flex-wrap:wrap;row-gap:20px;font-size:14px}foote
  },{threshold:[0,.35]}).observe(scenes);
  document.addEventListener('visibilitychange',syncPlayback);
  reduced.addEventListener('change',()=>{manual=undefined;syncPlayback()});
- function turnPage(step){
-  scene=(scene+step+slides.length)%slides.length;
-  if(scene===0&&video.error)scene=step>0?1:slides.length-1;
-  if(scene&&document.activeElement===mediaButton)scenes.querySelector("button:last-child").focus({preventScroll:true});
-  slides.forEach((img,i)=>{img.hidden=captions[i].hidden=i!==scene});
-  syncPlayback();
- }
- scenes.querySelectorAll('button:not(.media-control)').forEach((btn,i)=>btn.onclick=()=>turnPage(i?1:-1));
- scenes.onkeydown=e=>{
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-   e.preventDefault();
-   turnPage(e.key==='ArrowLeft'?-1:1);
-  }
- };
- scenes.addEventListener('touchstart',e=>{
-  touch=e.touches.length===1&&!e.target.closest('button')?e.touches[0]:null;
- },{passive:true});
- scenes.addEventListener('touchend',e=>{
-  if(!touch)return;
-  const dx=e.changedTouches[0].clientX-touch.clientX;
-  const dy=e.changedTouches[0].clientY-touch.clientY;
-  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)turnPage(dx<0?1:-1);
-  touch=null;
- },{passive:true});
  if('scrollRestoration' in history)history.scrollRestoration='manual';
  show();
  if(location.hash)document.fonts.ready.then(()=>show());
@@ -1133,7 +1097,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    else if(el.hostname==='github.com')target=el.pathname.endsWith('EVALUATION.md')?'avaliacao':({'maresia':'maresia','CausalTraps':'causaltraps','harness-documentario':'documentarios'})[el.pathname.split('/')[2]]||'github'
    else target=({'www.linkedin.com':'linkedin','talvium.app':'talviumapp','pipabot.app':'pipabot'})[el.hostname]
   }else if(el.matches('[data-lang]'))target=el.lang==='en'?'idioma-en':'idioma-pt'
-  else if(el.closest('.shelf'))target=el.matches('.media-control')?(document.querySelector('.scenes video').paused?'video-play':'video-pausa'):el.matches(':last-child')?'cena-seguinte':'cena-anterior'
+  else if(el.matches('.media-control'))target=document.querySelector('.scenes video').paused?'video-play':'video-pausa'
   else if(el.matches('[data-choice]'))target=['demo-a','demo-b','demo-c'][+el.dataset.choice]
   else if(el.closest('.choices'))target='responder'
   else for(const [selector,label]of Object.entries({'.top':'topo','#toggle':'menu','.try-bridge':'abrir-ponte','[data-open]':'conversa','.to-list':'voltar','.again':'tentar-novamente'}))if(el.matches(selector)){target=label;break}
